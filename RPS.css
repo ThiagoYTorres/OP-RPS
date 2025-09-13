@@ -1,0 +1,25 @@
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+body{
+    text-align: center;
+}
+h1{
+    margin-bottom: 20px;
+}
+button{
+    padding: 10px;
+    font-size: 1.4rem;
+    margin-bottom: 20px;
+    max-width: 200px;
+}
+img{
+    width: 20%;
+}
+.ajusteBotao{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
