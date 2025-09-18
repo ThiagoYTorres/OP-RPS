@@ -1,6 +1,8 @@
-const options = document.querySelectorAll('button')
 const resultado = document.querySelector('.res')
-
+const pedra = document.querySelector('.rock')
+const papel = document.querySelector('.paper')
+const tesoura = document.querySelector('.scis')
+const body = document.querySelector('body')
 /**
  * @param {Event} e
  */
@@ -13,30 +15,51 @@ let resHuman
 let resComp
 jogar()
 
-function jogar() {
-  options.forEach((item)=>{
-    item.addEventListener('click',(e)=>{ 
-    setTimeout(() => {
-    resHuman = selectedOption(e)
-    resComp = getComputerChoice();
-    round(resHuman, resComp);
-    return resComp,resHuman
-    },1500)
-    })
-  })
+function jogar(){
+      body.addEventListener('click',(e)=>{ 
+        console.log(e)
+      setTimeout(() => {
+          console.log(e)
+            resHuman = selectedOption(e)
+            resComp = getComputerChoice();
+            round(resHuman, resComp);
+            return resComp,resHuman
+      },1500)
+      })
+  
 }
 
-  function selectedOption(e){
-    let resposta = '' 
-      if(e.target.textContent == "Pedra"){
+
+    body.addEventListener( 'click', (e) => {
+       let resposta = '' 
+      if(e.target.classList.contains('rock')){
         let resposta = 'Pedra'
           return resposta
         }
-      else if(e.target.textContent == "Papel"){
+      else if(e.target.classList.contains('paper')){
         let resposta = 'Papel'
           return resposta 
         }
-      else if(e.target.textContent == "Tesoura"){
+      else if(e.target.classList.contains('scis')){
+        let resposta = 'Tesoura'
+          return resposta
+        }
+      return resposta
+      
+    })
+  
+  function selectedOption(e){
+    console.log(e.target)
+    let resposta = '' 
+      if(e.target.classList.contains('rock')){
+        let resposta = 'Pedra'
+          return resposta
+        }
+      else if(e.target.classList.contains('paper')){
+        let resposta = 'Papel'
+          return resposta 
+        }
+      else if(e.target.classList.contains('scis')){
         let resposta = 'Tesoura'
           return resposta
         }
@@ -59,26 +82,27 @@ function getComputerChoice() {
 }
 
 function round(resposta1, resposta2) {
+    resultado.innerHTML = ''
   if (resposta1 == resposta2) {
-    resultado.innerHTML = `EMPATE você escolheu ${resHuman} e o Computador escolheu ${resComp}`;
+    resultado.innerHTML += `EMPATE! você escolheu ${resHuman} e o Computador escolheu ${resComp}`
   }
   if (resposta1 == "Pedra" && resposta2 == "Papel") {
-    alert("Comp ganhou");
+     resultado.innerHTML += `PERDEU! você escolheu ${resHuman} e o Computador escolheu ${resComp}`
     return computerscore++;
   } else if (resposta1 == "Pedra" && resposta2 == "Tesoura") {
-    alert("Voce ganhou");
+     resultado.innerHTML += `GANHOU! você escolheu ${resHuman} e o Computador escolheu ${resComp}`
     return humanscore++;
   } else if (resposta1 == "Tesoura" && resposta2 == "Papel") {
-    alert("Voce ganhou");
+     resultado.innerHTML += `GANHOU! você escolheu ${resHuman} e o Computador escolheu ${resComp}`;
     return humanscore++;
   } else if (resposta1 == "Tesoura" && resposta2 == "Pedra") {
-    alert("Comp ganhou");
+     resultado.innerHTML += `PERDEU! você escolheu ${resHuman} e o Computador escolheu ${resComp}`;
     return computerscore++;
   } else if (resposta1 == "Papel" && resposta2 == "Tesoura") {
-    alert("Comp ganhou");
+     resultado.innerHTML += `PERDEU! você escolheu ${resHuman} e o Computador escolheu ${resComp}`;
     return computerscore++;
   } else if (resposta1 == "Papel" && resposta2 == "Pedra") {
-    alert("Voce ganhou");
+     resultado.innerHTML += `GANHOU! você escolheu ${resHuman} e o Computador escolheu ${resComp}`;
     return humanscore++;
   }
 }
